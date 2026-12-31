@@ -10669,10 +10669,10 @@ impl Keymap {
     }
 
     pub fn multi_window_viewer_description(&self) -> String {
-        format!(
+        crate::i18n::tr(
             "画像を開くたびに、新しいウィンドウで開きます。閲覧中心の方のためのモードです。動画/音声は 1 つのメディアウィンドウで再生します。フルスクリーンへの切り替え{}も可能です。",
-            self.ui_hint_prefix(KeyAction::FsToggleWindowMode, "（", "）")
         )
+        .replace("{}", &self.ui_hint_prefix(KeyAction::FsToggleWindowMode, "（", "）"))
     }
 
     pub fn saved_mask_slots_hint(&self, kind: &str, actions: [KeyAction; 2]) -> String {
@@ -10833,6 +10833,7 @@ impl Keymap {
     }
 
     pub fn first_chord_action_label(&self, label: &str, action: KeyAction) -> String {
+        let label = crate::i18n::tr(label);
         match self.first_chord_label(action) {
             Some(key_label) => format!("{label} ({key_label})"),
             None => label.to_owned(),
@@ -10885,10 +10886,11 @@ impl Keymap {
         let Some(spec) = menu_command_spec(id) else {
             return id.stable_name().to_string();
         };
+        let label = crate::i18n::tr(spec.label);
         if let Some(action) = spec.action {
-            self.first_chord_action_label(spec.label, action)
+            self.first_chord_action_label(label, action)
         } else {
-            spec.label.to_string()
+            label.to_string()
         }
     }
 
